@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pitch Editor</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="title-wrap">
+        <span class="status-dot" id="statusDot"></span>
+        <h1>Pitch Editor</h1>
+      </div>
+      <span class="status-text" id="statusText">대기 중</span>
+    </header>
+
+    <div class="message" id="errorBox" hidden></div>
+
+    <section class="readout-card">
+      <div class="pitch-value" id="pitchValue">0.0</div>
+      <div class="pitch-unit">반음 (semitones)</div>
+      <div class="pitch-ratio" id="pitchRatio">배율 ×1.000 · 원음</div>
+    </section>
+
+    <section class="control-group">
+      <div class="control-label">
+        <span>피치 조절</span>
+        <span class="range-hint">-12 ~ +12</span>
+      </div>
+      <input
+        type="range"
+        id="pitchSlider"
+        min="-12"
+        max="12"
+        step="0.5"
+        value="0"
+      />
+      <div class="step-buttons">
+        <button type="button" class="btn-chip" data-delta="-12">-1옥타브</button>
+        <button type="button" class="btn-chip" data-delta="-1">-1</button>
+        <button type="button" class="btn-chip btn-reset" id="resetPitchBtn">0 원음</button>
+        <button type="button" class="btn-chip" data-delta="1">+1</button>
+        <button type="button" class="btn-chip" data-delta="12">+1옥타브</button>
+      </div>
+    </section>
+
+    <section class="control-group">
+      <div class="control-label">
+        <span>변환 모드</span>
+      </div>
+      <div class="mode-switch">
+        <button type="button" class="mode-btn active" data-mode="vocal">보컬 (WSOLA)</button>
+        <button type="button" class="mode-btn" data-mode="standard">일반 (Hann)</button>
+      </div>
+      <label class="checkbox-row">
+        <input type="checkbox" id="vocalOptimizeChk" checked />
+        <span>보컬 음색 보정 (날카로움·먹먹함 완화)</span>
+      </label>
+    </section>
+
+    <section class="control-group">
+      <div class="control-label">
+        <span>출력 볼륨</span>
+        <span class="range-hint" id="volumeValue">100%</span>
+      </div>
+      <input
+        type="range"
+        id="volumeSlider"
+        min="0"
+        max="200"
+        step="5"
+        value="100"
+      />
+    </section>
+
+    <footer class="actions">
+      <button type="button" class="btn-primary" id="toggleBtn">이 탭에 적용</button>
+      <button type="button" class="btn-secondary" id="stopBtn" disabled>해제</button>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

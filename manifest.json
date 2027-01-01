@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Pitch Editor",
+  "version": "1.0.0",
+  "description": "재생 속도는 유지한 채 현재 탭의 오디오 피치(음정)를 실시간으로 조절합니다.",
+  "permissions": [
+    "tabCapture",
+    "offscreen",
+    "activeTab"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Pitch Editor"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "pitch-shifter-processor.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}
