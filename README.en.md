@@ -36,3 +36,7 @@ See the [Privacy Policy](privacy-policy.md). Audio is processed locally in your 
 - `tabCapture`: captures the current tab's audio after the user starts the extension.
 - `offscreen`: runs Web Audio processing outside the service worker.
 - `activeTab`: accesses the active tab in response to the user's interaction with the extension.
+
+## License
+
+Released into the public domain under [The Unlicense](LICENSE). You may use, modify, and redistribute it for any purpose, including commercially, without asking permission or providing attribution.
