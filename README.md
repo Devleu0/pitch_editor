@@ -1,33 +1,38 @@
 # Free Pitch Editor
 
-A free Chrome extension for changing the pitch of audio in the active tab while keeping playback speed unchanged.
+[한국어](README.md) | [English](README.en.md)
 
-- Adjust pitch by semitones, from -12 to +12.
-- Choose vocal (WSOLA) or standard (Hann) processing.
-- Adjust output volume and optionally enable vocal tone correction.
-- Audio is processed locally in your browser; the extension does not send audio to a server.
+재생 속도는 그대로 유지하면서 현재 탭 오디오의 음정을 바꾸는 무료 Chrome 확장 프로그램입니다. 오디오는 브라우저 안에서 처리되며 외부 서버로 전송되지 않습니다.
 
-## Install from source
+## 주요 기능
 
-1. Download this repository as a ZIP and extract it, or clone the repository.
-2. Open `chrome://extensions` in Chrome.
-3. Turn on **Developer mode**.
-4. Choose **Load unpacked** and select the extracted project folder.
-5. Play audio in a tab, open the Free Pitch Editor toolbar button, and choose **이 탭에 적용**.
+- 반음 단위로 피치 조절: -12부터 +12까지
+- 보컬용 WSOLA 및 일반 Hann 변환 모드
+- 출력 볼륨 조절 및 보컬 음색 보정
+- 계정, 광고, 분석 도구, 원격 서버 없이 무료 사용
 
-Chrome does not allow tab audio capture on browser-internal pages such as `chrome://` or on some protected media.
+## 설치 방법
 
-## Release ZIP
+### GitHub 릴리스에서 설치
 
-The GitHub release ZIP should contain the extension files at its root (including `manifest.json` and the `icons` directory). Install it by extracting the archive and loading the extracted folder through **Load unpacked** on `chrome://extensions`.
+1. [최신 릴리스](https://github.com/Devleu0/pitch_editor/releases/latest)에서 `Free-Pitch-Editor` ZIP을 다운로드하고 압축을 풉니다.
+2. Chrome에서 `chrome://extensions`를 엽니다.
+3. **개발자 모드**를 켭니다.
+4. **압축해제된 확장 프로그램을 로드**를 누르고, 압축을 푼 폴더(안에 `manifest.json`이 있는 폴더)를 선택합니다.
+5. 오디오가 재생 중인 탭에서 확장 프로그램 아이콘을 누르고 **이 탭에 적용**을 선택합니다.
 
-## Privacy
+### 소스 코드에서 설치
 
-See [Privacy Policy](privacy-policy.md). Audio processing happens locally and no account, analytics, advertising, or remote service is used.
+저장소를 ZIP으로 다운로드해 압축을 풀거나 저장소를 clone한 뒤, 위 2~5단계를 따르세요.
 
-## Permissions
+브라우저 내부 페이지(`chrome://` 등)와 일부 보호된 미디어에서는 탭 오디오를 캡처할 수 없습니다.
 
-- `tabCapture`: capture audio from the tab only after the user starts the extension.
-- `offscreen`: run Web Audio processing outside the service worker.
-- `activeTab`: access the active tab in response to the user opening and using the extension.
+## 개인정보 보호
 
+[개인정보 처리방침](privacy-policy.md)을 확인하세요. 오디오는 사용자의 브라우저에서 로컬 처리되며 확장 프로그램은 개인정보를 수집하거나 오디오를 저장·전송하지 않습니다.
+
+## 권한 안내
+
+- `tabCapture`: 사용자가 확장 프로그램을 시작했을 때 현재 탭의 오디오를 캡처합니다.
+- `offscreen`: 서비스 워커 외부에서 Web Audio 처리를 수행합니다.
+- `activeTab`: 사용자가 확장 프로그램을 열고 동작을 시작할 때 현재 탭에 접근합니다.
