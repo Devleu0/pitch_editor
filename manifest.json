@@ -1,28 +1,23 @@
 {
   "manifest_version": 3,
-  "name": "Pitch Editor",
+  "name": "Free Pitch Editor",
   "version": "1.0.0",
-  "description": "재생 속도는 유지한 채 현재 탭의 오디오 피치(음정)를 실시간으로 조절합니다.",
+  "description": "무료로 현재 탭의 오디오 피치를 실시간 조절합니다. 재생 속도는 유지되며 오디오는 기기에서 처리됩니다.",
   "permissions": [
     "tabCapture",
     "offscreen",
     "activeTab"
   ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
   "background": {
     "service_worker": "background.js"
   },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Pitch Editor"
-  },
-  "web_accessible_resources": [
-    {
-      "resources": [
-        "pitch-shifter-processor.js"
-      ],
-      "matches": [
-        "<all_urls>"
-      ]
-    }
-  ]
+    "default_title": "Free Pitch Editor"
+  }
 }
